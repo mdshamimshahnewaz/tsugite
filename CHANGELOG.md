@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — `check --verify` passes on a fresh install
+
+- The starter `INDEX.md` differed from what `tsugite check` generates, so a team whose CI ran
+  `check --verify` failed on the first commit after `init`. The starter is now exactly the
+  generated empty index, and a test keeps it that way.
+
 ## 0.3.1 — say how to install, before anyone runs `npm i`
 
 - The README opens with an Install section: run `npx tsugite init` inside the project.
@@ -10,7 +16,7 @@
 ## 0.3.0 — a complete cycle, from idea to MVP, with nothing assumed about the stack
 
 **The npm package is now `tsugite`** (`npx tsugite init`). It was published once as
-`tsugite-sdd`, which is deprecated and points here.
+`tsugite-sdd`, which has been unpublished.
 
 **Breaking.** The layout inside `_tsugite/` changed, and tombstones moved out of `INDEX.md`.
 There is no migration script; see "Moving from 0.2" below.

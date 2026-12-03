@@ -71,6 +71,12 @@ def test_fresh_install_checks_clean(tool, project):
     assert tool.cmd_check(project, write=True) == 0
 
 
+def test_fresh_install_passes_verify_before_any_check(tool, project):
+    """The shipped starter INDEX.md differed from what `check` generates, so a team whose
+    CI ran `check --verify` failed on the very first commit after `init`."""
+    assert tool.cmd_check(project, write=False, verify=True) == 0
+
+
 def test_every_path_in_every_shipped_file_resolves(project):
     """Paths once pointed one level wrong, or at files that never shipped."""
     assert unresolved_paths(project) == []
