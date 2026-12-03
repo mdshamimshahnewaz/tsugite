@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// Thin launcher: tsugite is a single dependency-free Python file.
+const { spawnSync } = require("child_process");
+const { join } = require("path");
+
+const script = join(__dirname, "tsugite.py");
+const args = process.argv.slice(2);
+
+// On Windows, "python3" is often the Microsoft Store stub: it exists, prints an install
+// hint and exits 9009 instead of failing with ENOENT. Treat that as "not here" and try the
+// next one. The `py` launcher is the reliable choice on Windows.
+const candidates =
+  process.platform === "win32"
+    ? [["py", ["-3"]], ["python", []], ["python3", []]]
+    : [["python3", []], ["python", []]];
+
+for (const [cmd, pre] of candidates) {
+  const r = spawnSync(cmd, [...pre, script, ...args], { stdio: "inherit" });
+  if (r.error && r.error.code === "ENOENT") continue;
+  if (r.status === 9009) continue;
+  process.exit(r.status === null ? 1 : r.status);
+}
+
+console.error("Tsugite needs Python 3.10 or newer on PATH.");
+process.exit(1);

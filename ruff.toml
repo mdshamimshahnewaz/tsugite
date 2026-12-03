@@ -1,0 +1,3 @@
+# The checker promises Python 3.10+ (bin/tsugite). Lint against that, not against
+# whatever ruff happens to default to, so the result does not change with ruff's version.
+target-version = "py310"

@@ -1,0 +1,40 @@
+{
+  "name": "tsugite-sdd",
+  "version": "0.3.0",
+  "description": "Spec-driven development where every piece of code is tied to the story that asked for it. Find it, change it, or untie it — without reading the codebase.",
+  "author": "Shamim",
+  "license": "MIT",
+  "homepage": "https://github.com/mdshamimshahnewaz/tsugite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdshamimshahnewaz/tsugite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mdshamimshahnewaz/tsugite/issues"
+  },
+  "bin": {
+    "tsugite": "bin/tsugite"
+  },
+  "files": [
+    "bin/",
+    "framework/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "ai-coding",
+    "traceability",
+    "claude-code",
+    "cursor",
+    "codex",
+    "agents",
+    "specification",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

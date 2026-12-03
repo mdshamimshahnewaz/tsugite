@@ -1,0 +1,7 @@
+# Written by Tsugite only because this project had no .gitignore.
+# Secrets — never stage these. Add your stack's build and dependency folders below.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
