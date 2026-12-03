@@ -951,6 +951,13 @@ def main(argv: list[str] | None = None) -> int:
     u = sub.add_parser("upgrade", help="update Tsugite's own files in a project, never yours")
     u.add_argument("target", type=Path, nargs="?", default=Path("."))
 
+    # Run with nothing at all, argparse only said "the following arguments are required".
+    # Someone who just installed the package deserves the list and the first step.
+    if not (sys.argv[1:] if argv is None else argv):
+        ap.print_help()
+        print("\nNew here? Inside your project folder:  npx tsugite@latest init")
+        return 0
+
     a = ap.parse_args(argv)
     root = a.root.resolve()
     if a.cmd == "check":

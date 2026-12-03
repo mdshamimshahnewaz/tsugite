@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+      - name: Install test tools
+        run: python -m pip install pytest ruff
+      - name: Lint
+        run: ruff check bin/ tests/
+      - name: Tests
+        run: python -m pytest tests -q
+      - name: Launcher and package
+        run: |
+          node bin/tsugite --version
+          npm pack --dry-run

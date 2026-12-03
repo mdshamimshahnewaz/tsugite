@@ -183,3 +183,10 @@ def test_upgrade_leaves_a_projects_own_claude_command_alone(tool, tmp_path):
     tool.cmd_init(target, "Own", no_ui=False)
     tool.cmd_upgrade(target)
     assert mine.read_text(encoding="utf-8") == "our own /spec command\n"
+
+
+def test_running_with_no_command_explains_itself(tool, capsys):
+    """With no arguments, argparse printed only "the following arguments are required: cmd"."""
+    assert tool.main([]) == 0
+    out = capsys.readouterr().out
+    assert "check" in out and "npx tsugite@latest init" in out

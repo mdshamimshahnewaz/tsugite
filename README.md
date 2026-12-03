@@ -5,25 +5,64 @@
 Spec-driven development where every piece of code is tied to the story that asked for it.
 Find it, change it, or take it out — years later, without reading the codebase.
 
-## Install
+## Quick start
 
-Run this **inside your project folder**:
+You need Node 18+ (for `npx`), Python 3.10+ (for the checker) and a coding agent — the slash
+commands below are Claude Code's.
+
+**1. Install, inside your project folder:**
 
 ```bash
-npx tsugite init            # add --no-ui if the project has no screens
+npx tsugite@latest init            # add --no-ui if the project has no screens
 ```
 
 > **Not `npm i tsugite`.** Tsugite is a tool you run once per project, not a library your
 > code imports. `npm i` only downloads it into `node_modules/` and changes nothing else.
-> `npx tsugite init` is what adds `_tsugite/`, `AGENTS.md`, `CLAUDE.md` and `.claude/`.
-> (If you already ran `npm i tsugite`, run `npx tsugite init` now, then
-> `npm uninstall tsugite` unless your project uses Node anyway.)
+> (Already ran it? Run the line above, then `npm uninstall tsugite` unless your project
+> uses Node anyway.)
 
-Then open the project in Claude Code and type `/kickoff "your idea in one line"` — or, for an
-existing project, read `_tsugite/START-HERE.md` (বাংলা: `_tsugite/START-HERE.bn.md`).
+It adds `_tsugite/`, `AGENTS.md`, `CLAUDE.md`, `.claude/` and — only if missing —
+`.gitignore`. It never overwrites a file; an existing `CLAUDE.md` or `AGENTS.md` gets a
+short pointer added at the end.
 
-Needs Node 18+ for `npx`, and Python 3.10+ for the checker. Later updates:
-`npx tsugite@latest upgrade` — it replaces Tsugite's own files and never yours.
+**2. Read the guide** — twenty minutes, once: `_tsugite/START-HERE.md`
+(বাংলা: `_tsugite/START-HERE.bn.md`).
+
+**3. Lay the foundation.**
+
+- New project, nothing decided yet: open Claude Code and type
+  `/kickoff "your idea in one line"`. The agent talks the idea through, writes the product
+  overview with its MVP, then the tech stack, architecture and principles with you, and
+  proposes the first spec.
+- Existing project: fill the files in `_tsugite/foundation/` — each says at the top what
+  goes in it, and `_tsugite/examples/` has every one filled in. Has screens? Run `/ui-setup`.
+
+**4. Build a feature.** Fill `_tsugite/templates/feature-prompt.md` and send it. Then:
+
+```
+SPEC APPROVED. START TASKS.  →  TASKS APPROVED  →  IMPLEMENT  →  VALIDATION APPROVED
+```
+
+`SPEC APPROVED. HEADLESS.` lets the agent run to validation without stopping. Something
+broken: `BUG: <what>`. A refactor that changes no behaviour: `CHORE: <what>`.
+
+**5. Keep it honest.** Run `npx tsugite check` before you commit, and in CI:
+
+```yaml
+# .github/workflows/tsugite.yml — any CI works; it needs only Python
+name: tsugite
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 _tsugite/bin/tsugite.py check --verify
+```
+
+**Later:** `npx tsugite@latest upgrade` replaces Tsugite's own files and never yours.
 
 ---
 
@@ -79,9 +118,6 @@ Inside a project every command except `init` and `upgrade` also runs as
 `python3 _tsugite/bin/tsugite.py <command>` — the checker is one dependency-free file,
 copied in, so a clone needs nothing but Python 3.10+.
 
-Installing into an existing project never overwrites a file. If the project already has a
-`CLAUDE.md` or `AGENTS.md`, a short pointer to Tsugite is added to the end of it.
-
 ## What Tsugite is not
 
 It is not a project management tool: no estimates, sprints, assignments, releases,
@@ -96,7 +132,7 @@ The slash commands and skills are for Claude Code, but they only point at playbo
 
 - [Why Tsugite](docs/why.md) — the reasoning, and how it compares to Spec Kit, OpenSpec and BMAD
 - [Changelog](CHANGELOG.md)
-- Working on Tsugite itself: [CLAUDE.md](CLAUDE.md)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Licence
 
