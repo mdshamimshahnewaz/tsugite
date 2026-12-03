@@ -23,7 +23,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "0.3.2"
+VERSION = "0.3.3"
 
 # --------------------------------------------------------------------------- layout
 

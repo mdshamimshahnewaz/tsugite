@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 — a quick start, and proof it runs everywhere
+
+- **README quick start**: install, the guide, the foundation, the first feature and CI, in
+  five steps, with a ready GitHub Actions snippet for `check --verify`.
+- **`tsugite` with no command** prints the commands and the first step instead of a bare
+  argparse error.
+- **CI for Tsugite itself**: lint, tests, the Node launcher and the package, on Linux,
+  Windows and macOS, Python 3.10 and 3.13. The first run on Windows passed.
+- `CONTRIBUTING.md`. A stale `package-lock.json` committed in 0.3.1 is gone.
+
 ## 0.3.2 — `check --verify` passes on a fresh install
 
 - The starter `INDEX.md` differed from what `tsugite check` generates, so a team whose CI ran

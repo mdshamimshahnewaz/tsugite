@@ -1,6 +1,6 @@
 {
   "name": "tsugite",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Spec-driven development where every piece of code is tied to the story that asked for it. Find it, change it, or untie it — without reading the codebase.",
   "author": "Shamim",
   "license": "MIT",
