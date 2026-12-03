@@ -2,6 +2,9 @@
 
 ## 0.3.0 — a complete cycle, from idea to MVP, with nothing assumed about the stack
 
+**The npm package is now `tsugite`** (`npx tsugite init`). It was published once as
+`tsugite-sdd`, which is deprecated and points here.
+
 **Breaking.** The layout inside `_tsugite/` changed, and tombstones moved out of `INDEX.md`.
 There is no migration script; see "Moving from 0.2" below.
 

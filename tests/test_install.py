@@ -99,7 +99,7 @@ def test_init_from_the_copied_checker_explains_itself(project):
     """The docs said every command ran from the copy; `init` failed there with a path."""
     out = subprocess.run([sys.executable, "_tsugite/bin/tsugite.py", "init", "x"],
                          cwd=project, capture_output=True, text=True, check=False)
-    assert out.returncode == 2 and "npx tsugite-sdd init" in out.stderr
+    assert out.returncode == 2 and "npx tsugite init" in out.stderr
 
 
 def test_guides_in_both_languages_have_the_same_shape(project):

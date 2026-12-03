@@ -6,7 +6,7 @@ Spec-driven development where every piece of code is tied to the story that aske
 Find it, change it, or take it out — years later, without reading the codebase.
 
 ```bash
-npx tsugite-sdd init            # add --no-ui if the project has no screens
+npx tsugite init            # add --no-ui if the project has no screens
 ```
 
 ---

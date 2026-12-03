@@ -876,11 +876,11 @@ def cmd_init(target: Path, name: str, no_ui: bool) -> int:
     """Copy the framework into a project and fill in its name. Never overwrites a file."""
     src = _framework_dir()
     if src is None:
-        print("This copy of Tsugite only checks. Install with the package:  npx tsugite-sdd init",
+        print("This copy of Tsugite only checks. Install with the package:  npx tsugite init",
               file=sys.stderr)
         return 2
     if (target / HOME).is_dir():
-        print("Tsugite is already installed here. To update it:  npx tsugite-sdd upgrade",
+        print("Tsugite is already installed here. To update it:  npx tsugite upgrade",
               file=sys.stderr)
         return 2
     target.mkdir(parents=True, exist_ok=True)
@@ -907,11 +907,11 @@ def cmd_upgrade(target: Path) -> int:
     """
     src = _framework_dir()
     if src is None:
-        print("This copy of Tsugite only checks. Upgrade with the package:  npx tsugite-sdd upgrade",
+        print("This copy of Tsugite only checks. Upgrade with the package:  npx tsugite upgrade",
               file=sys.stderr)
         return 2
     if not (target / HOME).is_dir():
-        print(f"No {HOME.as_posix()}/ in {target}. Install first:  npx tsugite-sdd init", file=sys.stderr)
+        print(f"No {HOME.as_posix()}/ in {target}. Install first:  npx tsugite init", file=sys.stderr)
         return 2
     print(f"Tsugite {VERSION} — upgrading {target}")
     print("  replaced: process/, templates/, examples/, AGENTS.md, START-HERE, bin/, Tsugite's .claude files")
