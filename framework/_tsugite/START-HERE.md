@@ -332,7 +332,7 @@ tsugite check            # rebuild the index, report drift — run it before you
 tsugite check --verify   # for CI: writes nothing, fails on any problem or a stale index
 tsugite impact <ID>      # what removing a story or spec would touch
 tsugite id <domain>      # the next free spec number, counting removed ones
-npx tsugite upgrade  # a newer Tsugite: replaces its own files, never yours
+npx tsugite@latest upgrade  # a newer Tsugite: replaces its own files, never yours
 ```
 
 With no Node installed, every command except `upgrade` also runs as

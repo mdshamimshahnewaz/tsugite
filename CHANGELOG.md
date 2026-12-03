@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — say how to install, before anyone runs `npm i`
+
+- The README opens with an Install section: run `npx tsugite init` inside the project.
+  `npm i tsugite` only downloads the package into `node_modules/` and installs nothing —
+  the npm page suggests it for every package, and the first person to try it got exactly
+  that. No change to the framework or the checker beyond the version number.
+
 ## 0.3.0 — a complete cycle, from idea to MVP, with nothing assumed about the stack
 
 **The npm package is now `tsugite`** (`npx tsugite init`). It was published once as

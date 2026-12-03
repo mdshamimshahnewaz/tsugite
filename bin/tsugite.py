@@ -23,7 +23,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 # --------------------------------------------------------------------------- layout
 
@@ -880,7 +880,7 @@ def cmd_init(target: Path, name: str, no_ui: bool) -> int:
               file=sys.stderr)
         return 2
     if (target / HOME).is_dir():
-        print("Tsugite is already installed here. To update it:  npx tsugite upgrade",
+        print("Tsugite is already installed here. To update it:  npx tsugite@latest upgrade",
               file=sys.stderr)
         return 2
     target.mkdir(parents=True, exist_ok=True)
@@ -907,7 +907,7 @@ def cmd_upgrade(target: Path) -> int:
     """
     src = _framework_dir()
     if src is None:
-        print("This copy of Tsugite only checks. Upgrade with the package:  npx tsugite upgrade",
+        print("This copy of Tsugite only checks. Upgrade with the package:  npx tsugite@latest upgrade",
               file=sys.stderr)
         return 2
     if not (target / HOME).is_dir():

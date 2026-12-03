@@ -5,9 +5,25 @@
 Spec-driven development where every piece of code is tied to the story that asked for it.
 Find it, change it, or take it out — years later, without reading the codebase.
 
+## Install
+
+Run this **inside your project folder**:
+
 ```bash
 npx tsugite init            # add --no-ui if the project has no screens
 ```
+
+> **Not `npm i tsugite`.** Tsugite is a tool you run once per project, not a library your
+> code imports. `npm i` only downloads it into `node_modules/` and changes nothing else.
+> `npx tsugite init` is what adds `_tsugite/`, `AGENTS.md`, `CLAUDE.md` and `.claude/`.
+> (If you already ran `npm i tsugite`, run `npx tsugite init` now, then
+> `npm uninstall tsugite` unless your project uses Node anyway.)
+
+Then open the project in Claude Code and type `/kickoff "your idea in one line"` — or, for an
+existing project, read `_tsugite/START-HERE.md` (বাংলা: `_tsugite/START-HERE.bn.md`).
+
+Needs Node 18+ for `npx`, and Python 3.10+ for the checker. Later updates:
+`npx tsugite@latest upgrade` — it replaces Tsugite's own files and never yours.
 
 ---
 
